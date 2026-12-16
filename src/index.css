@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Compositor-only soft reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered grid children inside revealed sections */
+.reveal-item .stagger-child {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible .stagger-child {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Cute hero entrance animations (compositor-only) */
+@keyframes hero-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes signature-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) rotate(-6deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes card-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Cute floating & twinkling star animations */
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) rotate(6deg) scale(1.06);
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.75) rotate(12deg);
+  }
+}
+
+@keyframes bob-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Continuous smooth marquee ribbon (compositor-only) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-hero-word {
+  animation: hero-word-in 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-signature-in {
+  animation: signature-in 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 140ms both;
+}
+
+.animate-card-pop {
+  animation: card-pop-in 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-soft {
+  animation: float-soft 5.2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle-star 3.4s ease-in-out infinite;
+}
+
+.animate-bob-gentle {
+  animation: bob-gentle 4.6s ease-in-out infinite;
+}
+
+/* Spring card lift + subtle glossy sheen sweep on hover */
+.cute-lift {
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cute-lift:hover {
+  transform: translateY(-5px);
+}
+
+.cert-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 249, 254, 0.48) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cert-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Slideshow directional slide transitions */
+@keyframes slide-in-next {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slide-in-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-slide-next {
+  animation: slide-in-next 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-prev {
+  animation: slide-in-prev 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cute playful icon wiggle on card hover */
+@keyframes icon-wiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  65% {
+    transform: rotate(8deg) scale(1.1);
+  }
+}
+
+.group:hover .cute-icon-wiggle {
+  animation: icon-wiggle 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Gentle scroll cue bounce */
+@keyframes cue-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-cue-bounce {
+  animation: cue-bounce 2s ease-in-out infinite;
+}
+
+/* 5-second slideshow progress indicator (compositor-only scaleX) */
+@keyframes slide-progress-5s {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-5s {
+  transform-origin: left center;
+  animation: slide-progress-5s 5000ms linear forwards;
+}
+
+@keyframes slide-progress-3s {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-3s {
+  transform-origin: left center;
+  animation: slide-progress-3s 3000ms linear forwards;
+}
+
+@keyframes orbit-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-ring {
+  animation: orbit-ring-spin 36s linear infinite;
+}
+
+/* Smooth spring enlargement on hover for showcase & rotating cards */
+.card-enlarge {
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .reveal-item .stagger-child {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-hero-word,
+  .animate-signature-in,
+  .animate-card-pop,
+  .animate-modal-pop,
+  .animate-float-soft,
+  .animate-twinkle,
+  .animate-bob-gentle,
+  .animate-marquee,
+  .animate-slide-next,
+  .animate-slide-prev,
+  .animate-cue-bounce,
+  .animate-progress-5s,
+  .animate-progress-3s,
+  .animate-orbit-ring {
+    animation: none;
+  }
+
+  .group:hover .cute-icon-wiggle {
+    animation: none;
+  }
+
+  .cute-lift:hover,
+  .cert-sheen:hover::after,
+  .card-enlarge:hover {
+    transform: none;
+  }
+}
