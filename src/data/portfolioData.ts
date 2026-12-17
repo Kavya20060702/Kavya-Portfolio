@@ -97,7 +97,7 @@ export const RESUME_URL = '/assets/aistudio/MASTER_RESUME_74728439.pdf';
 
 export const PROFILE = {
   name: 'P. Kavya Sai',
-  roleLine: 'Full-Stack Developer | AI/ML Engineer | NLP Enthusiast | SWE',
+  roleLine: 'SWE | Full-Stack Developer | AI/ML Engineer | NLP Enthusiast ',
   kicker: 'Creative Portfolio',
   dateLabel: 'Class of 2028',
   avatarImage: '/assets/aistudio/kavya_profile_illustration_1797422996677_8a7bc169.jpg',
