@@ -9,6 +9,7 @@ type SkillSectionFilter = 'All' | 'Technical Skills' | 'Frameworks & Development
 export const SkillsSection: React.FC = () => {
   const { ref, isVisible } = useReveal();
   const [filter, setFilter] = useState<SkillSectionFilter>('All');
+  const [chartFailed, setChartFailed] = useState(false);
 
   const visibleGroups =
     filter === 'All' ? SKILL_GROUPS : SKILL_GROUPS.filter((group) => group.section === filter);
@@ -137,37 +138,69 @@ export const SkillsSection: React.FC = () => {
                 )}
               </div>
 
-              {/* Empty Contribution Graph Embed Slot */}
-              <div className="mt-4 rounded-xl border-2 border-dashed border-[#C8ADF0] bg-[#EFE8FA]/55 p-4 text-center">
-                {PROFILE.contributionGraphEmbedUrl ? (
-                  <img
-                    src={PROFILE.contributionGraphEmbedUrl}
-                    alt="GitHub contribution graph"
-                    referrerPolicy="no-referrer"
-                    className="w-full rounded-lg"
-                  />
+              {/* Contribution Graph Widget + Fallback Link */}
+              <div className="mt-4 rounded-xl border border-[#D7C6F3] bg-[#EFE8FA]/55 p-3 sm:p-4 text-center">
+                {PROFILE.contributionGraphEmbedUrl && !chartFailed ? (
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block group"
+                    aria-label="Open GitHub contributions on GitHub"
+                  >
+                    <img
+                      src={PROFILE.contributionGraphEmbedUrl}
+                      alt={`${PROFILE.githubHandle} GitHub contribution graph`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setChartFailed(true)}
+                      className="w-full rounded-lg bg-white/80 p-1.5"
+                    />
+                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#3B384A] group-hover:text-[#17161E]">
+                      <span>View live activity on github.com/{PROFILE.githubHandle}</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </a>
                 ) : (
                   <div className="py-4 flex flex-col items-center justify-center text-[#2D2B3D]">
                     <BarChart3 className="h-5 w-5 mb-1.5 opacity-75" aria-hidden="true" />
                     <p className="text-xs font-semibold text-[#17161E]">
-                      Contribution Graph Embed Slot
+                      GitHub Contribution Activity
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#3B384A]">
-                      Embed GitHub chart widget or SVG URL later
-                    </p>
+                    {PROFILE.githubUrl && (
+                      <a
+                        href={PROFILE.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#17161E] hover:underline"
+                      >
+                        <span>Open @{PROFILE.githubHandle} on GitHub</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
 
-              {/* Programming Languages & Open-Source Contributions */}
+              {/* Programming Languages & Repositories Link */}
               <div className="mt-4 pt-3 border-t border-[#17161E]/10 space-y-2 text-xs text-[#23212E]">
                 <p>
                   <span className="font-semibold text-[#17161E]">Programming Languages:</span>{' '}
-                  <span className="font-mono">Python · Java · C · SQL</span>
+                  <span className="font-mono">Java · Python · C · JavaScript · SQL</span>
                 </p>
                 <p>
-                  <span className="font-semibold text-[#17161E]">Open-Source Contributions:</span>{' '}
-                  Open-source PRs, issue links, and community repos embed slot.
+                  <span className="font-semibold text-[#17161E]">Repositories &amp; Code:</span>{' '}
+                  {PROFILE.githubUrl ? (
+                    <a
+                      href={`${PROFILE.githubUrl}?tab=repositories`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#17161E] hover:underline"
+                    >
+                      github.com/{PROFILE.githubHandle} ↗
+                    </a>
+                  ) : (
+                    'Open-source PRs and community repos.'
+                  )}
                 </p>
               </div>
             </div>
@@ -189,14 +222,14 @@ export const SkillsSection: React.FC = () => {
                         {repo.stack.slice(0, 3).join(' · ')}
                       </p>
                     </div>
-                    {repo.githubUrl ? (
+                    {repo.githubUrl || PROFILE.githubUrl ? (
                       <a
-                        href={repo.githubUrl}
+                        href={repo.githubUrl || `${PROFILE.githubUrl}?tab=repositories`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[#17161E] hover:underline shrink-0"
                       >
-                        <span>Repo</span>
+                        <span>{repo.githubUrl ? 'Repo' : 'GitHub'}</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     ) : (

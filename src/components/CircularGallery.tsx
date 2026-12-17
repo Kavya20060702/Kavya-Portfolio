@@ -87,59 +87,61 @@ export function buildResearchCardTextureUrl(item: ResearchItem, index: number): 
   ctx.fillStyle = '#C8ADF0';
   ctx.fillRect(82, 236, 96, 6);
 
-  // Main Title
+  // Main Title (adapts size gracefully for full formal IEEE paper titles)
+  const isLongTitle = item.title.length > 72;
+  const titleFontSize = isLongTitle ? 38 : 50;
+  const titleLineHeight = isLongTitle ? 48 : 62;
   ctx.fillStyle = '#17161E';
-  ctx.font = '800 52px "Outfit", sans-serif';
+  ctx.font = `800 ${titleFontSize}px "Outfit", sans-serif`;
   const words = item.title.split(' ');
   let line = '';
-  let y = 324;
+  let y = 314;
   for (const word of words) {
     const test = line ? `${line} ${word}` : word;
     if (ctx.measureText(test).width > canvas.width - 164) {
       ctx.fillText(line, 82, y);
       line = word;
-      y += 66;
+      y += titleLineHeight;
     } else {
       line = test;
     }
   }
   if (line) {
     ctx.fillText(line, 82, y);
-    y += 66;
+    y += titleLineHeight;
   }
 
   // Metric Callout Box
-  const metricY = Math.max(y + 18, 560);
+  const metricY = Math.max(y + 18, 540);
   ctx.fillStyle = 'rgba(255, 249, 254, 0.86)';
-  ctx.fillRect(82, metricY, canvas.width - 164, 78);
+  ctx.fillRect(82, metricY, canvas.width - 164, 74);
   ctx.strokeStyle = 'rgba(200, 173, 240, 0.9)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(82, metricY, canvas.width - 164, 78);
+  ctx.strokeRect(82, metricY, canvas.width - 164, 74);
 
   ctx.fillStyle = '#17161E';
-  ctx.font = '700 30px "JetBrains Mono", monospace';
-  ctx.fillText(item.keyMetric, 108, metricY + 49);
+  ctx.font = '700 28px "JetBrains Mono", monospace';
+  ctx.fillText(item.keyMetric, 108, metricY + 46);
 
-  // Methodology / Summary lines
+  // Methodology / Summary lines bounded cleanly above the bottom bar
   ctx.fillStyle = '#23212E';
-  ctx.font = '400 30px "Outfit", sans-serif';
+  ctx.font = '400 28px "Outfit", sans-serif';
   const summaryWords = item.methodologySummary.split(' ');
   let sLine = '';
-  let sy = metricY + 138;
-  let lineCount = 0;
+  let sy = metricY + 124;
+  const maxSy = canvas.height - 214;
   for (const w of summaryWords) {
+    if (sy > maxSy) break;
     const test = sLine ? `${sLine} ${w}` : w;
     if (ctx.measureText(test).width > canvas.width - 164) {
       ctx.fillText(sLine, 82, sy);
       sLine = w;
-      sy += 44;
-      lineCount += 1;
-      if (lineCount >= 4) break;
+      sy += 40;
     } else {
       sLine = test;
     }
   }
-  if (sLine && lineCount < 4) {
+  if (sLine && sy <= maxSy) {
     ctx.fillText(sLine, 82, sy);
   }
 

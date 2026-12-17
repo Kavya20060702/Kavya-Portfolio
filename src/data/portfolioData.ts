@@ -93,30 +93,25 @@ export interface ResearchItem {
   paperPreviewImageUrl: string;
 }
 
-export const RESUME_URL = '/assets/aistudio/P_KAVYA_SAI_RESUME__2__f35f8acb.pdf';
+export const RESUME_URL = '/assets/aistudio/MASTER_RESUME_74728439.pdf';
 
 export const PROFILE = {
   name: 'P. Kavya Sai',
   roleLine: 'Full-Stack Developer | AI/ML Engineer | NLP Enthusiast | SWE',
   kicker: 'Creative Portfolio',
   dateLabel: 'Class of 2028',
-  /** Paste profile photograph or illustration path/URL here later */
-  avatarImage: '',
+  avatarImage: '/assets/aistudio/kavya_profile_illustration_1797422996677_8a7bc169.jpg',
   phone: '+91-9911436234',
   email: '2420030322cse@gmail.com',
-  /** Paste GitHub handle & URL here later */
-  githubHandle: '',
-  githubUrl: '',
-  /** Paste LinkedIn URL here later */
+  githubHandle: 'Kavya20060702',
+  githubUrl: 'https://github.com/Kavya20060702',
   linkedinHandle: 'P. Kavya Sai',
-  linkedinUrl: '',
-  /** Paste LeetCode & CodeChef profile URLs here later */
+  linkedinUrl: 'https://www.linkedin.com/in/p-kavya-sai-6951a1367',
   leetcode: '1860 (Knight)',
-  leetcodeUrl: '',
+  leetcodeUrl: 'https://leetcode.com/u/klh2420030322/',
   codechef: '1526 (2-Star)',
-  codechefUrl: '',
-  /** Paste GitHub contribution chart image/embed URL here later */
-  contributionGraphEmbedUrl: '',
+  codechefUrl: 'https://www.codechef.com/users/kavyasai_0702',
+  contributionGraphEmbedUrl: 'https://ghchart.rshah.org/7456A8/Kavya20060702',
   university: 'Koneru Lakshmaiah University',
   location: 'Hyderabad, India',
   degree: 'B.Tech in Computer Science — NLP Specialization',
@@ -187,29 +182,29 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Chest X-Ray Diagnostic VLM',
     category: 'AI & Multimodal',
     subtitle: 'Multimodal Chest X-Ray Assessment & Explainable Triage',
-    stack: ['Python', 'PyTorch', 'ViT-B/16', 'CLIP', 'BLIP'],
+    stack: ['Python', 'PyTorch', 'ViT-B/16', 'CLIP', 'BLIP', 'Streamlit'],
     metricLabel: 'NIH ChestX-ray14 (25,596 images)',
     metricValue: '0.788 Mean AUROC',
     summary:
-      'A multimodal diagnostic framework integrating vision transformers, vision-language models, and NLP-based retrieval for transparent preliminary chest X-ray assessment.',
+      'A multimodal diagnostic framework integrating vision transformers, Grad-CAM spatial overlays, CLIP/BLIP vision-language models, and NLP retrieval for transparent chest X-ray triage.',
     problemStatement:
       'Automated chest X-ray classifiers often operate as opaque black boxes, giving clinicians probability scores without visual grounding, textual rationale, or structured triage prioritization.',
     solution:
-      'Built an explainable multimodal assistant combining a ViT-B/16 multi-label classifier with attention heatmaps, CLIP image-text similarity scoring, BLIP automated captioning, TF-IDF clinical report retrieval, rule-based triage, and downloadable PDF reporting.',
+      'Built an explainable multimodal assistant combining a ViT-B/16 multi-label classifier with Grad-CAM heatmaps, marked region contours, CLIP similarity scoring, BLIP automated captioning, TF-IDF clinical report retrieval, rule-based triage, and downloadable PDF reporting.',
     systemArchitecture:
       'Radiograph images pass through a fine-tuned ViT-B/16 backbone for 15-pathology multi-label prediction and spatial attention extraction, while parallel CLIP and BLIP branches align findings to radiology phrasing and retrieve top historical report precedents via TF-IDF before compiling a triaged PDF.',
     contribution:
-      'Designed the multimodal pipeline end-to-end in Python and PyTorch, implemented heatmap overlays, BLIP/CLIP integration, rule-based triage logic, PDF export, and benchmarked 0.788 mean AUROC across 15 labels on the 25,596-image held-out NIH ChestX-ray14 test set.',
+      'Designed the multimodal pipeline end-to-end in Python and PyTorch, implemented Grad-CAM heatmap and marked-region overlays, BLIP/CLIP integration, rule-based urgent triage logic, PDF export, and benchmarked 0.788 mean AUROC across 15 labels on 25,596 held-out NIH ChestX-ray14 images.',
     bullets: [
-      'Developed a multimodal framework integrating vision transformers, vision-language models, and NLP-based retrieval for preliminary chest X-ray assessment.',
-      'Implemented multi-label classification, attention heatmaps, CLIP similarity, BLIP captioning, TF-IDF report retrieval, rule-based triage, and PDF reporting.',
+      'Side-by-side Original, Grad-CAM Heatmap, and Marked Region diagnostic visualizers with Urgent/Routine triage.',
+      'Implemented multi-label classification, CLIP similarity, BLIP captioning, TF-IDF report retrieval, and PDF reporting.',
       'Achieved 0.788 mean AUROC across 15 output labels on a 25,596-image held-out NIH ChestX-ray14 test set.',
     ],
-    screenshotUrl: '',
+    screenshotUrl: '/assets/aistudio/xray_f44e732b.png',
     demoVideoUrl: '',
     githubUrl: '',
     liveUrl: '',
-    architectureNodes: ['ViT-B/16 Encoder', 'Attention Heatmaps', 'CLIP + BLIP', 'TF-IDF & PDF Report'],
+    architectureNodes: ['ViT-B/16 Encoder', 'Grad-CAM Heatmaps', 'CLIP + BLIP', 'Triage & PDF Report'],
   },
   {
     id: 'taxsmart-ai',
@@ -221,53 +216,169 @@ export const PROJECTS: ProjectItem[] = [
     metricLabel: 'Architecture',
     metricValue: 'End-to-End RAG Pipeline',
     summary:
-      'An AI-powered financial assistance application built during the IBM SkillsBuild internship to deliver grounded, context-aware answers over tax documents.',
+      'An AI-powered financial assistance portal built with IBM watsonx.ai, Granite, and Watson NLU to deliver grounded, bilingual answers over Indian tax laws and deductions.',
     problemStatement:
       'General-purpose LLMs frequently hallucinate tax regulations and deduction rules when queried without verifiable, document-grounded financial context.',
     solution:
-      'Engineered a full-stack Retrieval-Augmented Generation (RAG) web platform using React, Flask, ChromaDB, Sentence-Transformers, and IBM watsonx.ai to ground every user query in indexed financial documents.',
+      'Engineered a full-stack Retrieval-Augmented Generation (RAG) web portal pairing an AI Tax Assistant chat, Toolkit, Form Vault, and Doc Checker backed by ChromaDB, Sentence-Transformers, IBM Watson NLU, and IBM watsonx.ai.',
     systemArchitecture:
-      'Uploaded tax documents are chunked and embedded via Sentence-Transformers into ChromaDB; user questions from the React UI trigger top-k semantic retrieval in Flask, injecting verified context into IBM watsonx.ai prompts for grounded responses.',
+      'Uploaded tax documents are stored, chunked, and embedded via Sentence-Transformers into ChromaDB; user questions from the React UI trigger top-k semantic retrieval in Flask, injecting verified Section 80C and statutory rules into IBM Granite prompts.',
     contribution:
-      'Built the document ingestion workflow, configured ChromaDB semantic vector search, wired Flask REST endpoints to IBM watsonx.ai, and created the conversational React frontend during the IBM SkillsBuild – AICTE internship.',
+      'Built the document ingestion workflow, configured ChromaDB semantic vector search, wired Flask REST endpoints to IBM watsonx.ai & Watson NLU, and designed the bilingual React portal during the IBM SkillsBuild – AICTE internship.',
     bullets: [
-      'Built an AI-powered financial assistance application using RAG to provide context-grounded responses to user queries.',
-      'Implemented document ingestion, semantic retrieval using ChromaDB and sentence-transformers, and conversational query handling with Flask and React.',
+      'Built an AI-powered financial assistance application using RAG to provide context-grounded Section 80C and deduction guidance.',
+      'Integrated Form Vault, Doc Checker, and semantic retrieval using ChromaDB, sentence-transformers, and IBM watsonx.ai.',
     ],
-    screenshotUrl: '',
+    screenshotUrl: '/assets/aistudio/tax_smart_bf5f6304.png',
     demoVideoUrl: '',
     githubUrl: '',
     liveUrl: '',
-    architectureNodes: ['Document Ingestion', 'Sentence-Transformers', 'ChromaDB Vector Store', 'IBM watsonx.ai'],
+    architectureNodes: ['Document Vault', 'Sentence-Transformers', 'ChromaDB Vector Store', 'IBM watsonx.ai'],
+  },
+  {
+    id: 'healthscope-ai',
+    title: 'HealthScope AI — Visual Clinical Biomarker Insights',
+    shortTitle: 'HealthScope AI',
+    category: 'RAG & Full-Stack',
+    subtitle: 'Interactive Biomarker Analytics & Grounded Clinical Guidance',
+    stack: ['Python', 'Streamlit', 'RAG', 'ChromaDB', 'NLP', 'Data Visualization'],
+    metricLabel: 'Clinical Analytics',
+    metricValue: 'Multi-Metric Reference Gauges',
+    summary:
+      'A clinical health insights dashboard translating patient vitals and lab biomarkers into interactive reference-range gauges, BMI breakdowns, and grounded guidance.',
+    problemStatement:
+      'Patients often struggle to interpret raw lab values like blood glucose, blood pressure, and BMI relative to healthy clinical thresholds without visual context.',
+    solution:
+      'Created an interactive biomarker inspection platform plotting patient metrics against clinical reference bands alongside grounded NLP symptom-triage explanations.',
+    systemArchitecture:
+      'Structured patient lab inputs are normalized against clinical reference ranges to render live range gauges, donut categories, and normalized comparison bars while querying curated medical guidelines via semantic RAG.',
+    contribution:
+      'Designed the biomarker comparison charts, reference-range alert classification (Within Reference / Above Typical Range), and grounded clinical insight pipeline.',
+    bullets: [
+      'Visualizes glucose, blood pressure, BMI, and age against clinical reference bands using interactive charts.',
+      'Pairs visual health insights with retrieval-grounded clinical triage explanations and safety guardrails.',
+    ],
+    screenshotUrl: '/assets/aistudio/healthscope_47aa0e74.png',
+    demoVideoUrl: '',
+    githubUrl: '',
+    liveUrl: '',
+    architectureNodes: ['Biomarker Parser', 'Reference Thresholds', 'Visual Health Charts', 'Grounded RAG Notes'],
+  },
+  {
+    id: 'universal-ai-translator',
+    title: 'Universal AI Translator — Multimodal Sentiment-Aware Translation',
+    shortTitle: 'Universal AI Translator',
+    category: 'AI & Multimodal',
+    subtitle: 'Text, Voice, OCR Image & Document Translation with Tone Control',
+    stack: ['React', 'TypeScript', 'Google Gemini', 'OCR', 'Web Speech API'],
+    metricLabel: 'Modalities',
+    metricValue: '4 Input Modes · 5 Tone Styles',
+    summary:
+      'A multimodal translation workspace supporting Text, Voice dialogue, OCR Image scanning, and Documents with sentiment-aware tone presets.',
+    problemStatement:
+      'Conventional machine translators produce stiff word-for-word output that misses conversational warmth, professional diplomacy, or visual text embedded inside images.',
+    solution:
+      'Built a unified translation studio combining four input channels (Text, Voice, OCR Image, Documents), dual vocal playback (System Voice & Gemini Vocal), and five selectable sentiment tone styles.',
+    systemArchitecture:
+      'Inputs from typing, speech recognition, image OCR, or uploaded documents route to language-detection and tone-conditioned LLM translation before dual speech synthesis.',
+    contribution:
+      'Architected the multi-tab modal interface, sentiment tone selector (Direct, Professional, Casual, Witty, Empathetic), OCR scan pipeline, and Gemini Vocal integration.',
+    bullets: [
+      'Supports Text, Voice dialogue, OCR Image scanning, and full Document uploads in a single interface.',
+      'Features 5 sentiment-aware tone presets and toggleable System Voice / Gemini Vocal audio output.',
+    ],
+    screenshotUrl: '/assets/aistudio/translator_8d91d21c.png',
+    demoVideoUrl: '',
+    githubUrl: '',
+    liveUrl: '',
+    architectureNodes: ['4-Mode Input', 'Language Detection', 'Tone Conditioning', 'Gemini Vocal TTS'],
+  },
+  {
+    id: 'parseviz-studio',
+    title: 'ParseViz — LL(1) Grammar & Compiler Visualization Studio',
+    shortTitle: 'ParseViz LL(1) Studio',
+    category: 'RAG & Full-Stack',
+    subtitle: 'Interactive Context-Free Grammar Transformation & Parse Tree Debugger',
+    stack: ['TypeScript', 'React', 'Compiler Design', 'LL(1) Parsing', 'AST Visualization'],
+    metricLabel: 'Pipeline Stages',
+    metricValue: '6 Interactive Compiler Tabs',
+    summary:
+      'An interactive compiler-design studio that eliminates left recursion, applies left factoring, computes FIRST/FOLLOW sets, builds LL(1) tables, and traces parse trees step by step.',
+    problemStatement:
+      'Learning and debugging LL(1) top-down parsing algorithms from static textbook tables makes grammar conflicts, left recursion elimination, and step-by-step stack traces hard to visualize.',
+    solution:
+      'Engineered an educational compiler workbench with real-time CFG grammar transformation derivations, FIRST/FOLLOW calculators, LL(1) parsing tables, input trace logs, parse trees, and practice mode.',
+    systemArchitecture:
+      'User-edited Context-Free Grammars flow through Paull’s left-recursion elimination and left-factoring passes, producing a deterministic LL(1) transition table that drives interactive token-stack simulation and SVG parse tree rendering.',
+    contribution:
+      'Implemented the CFG transformation engine, automated step-by-step derivation explanations, quick-test validation chips, and 6-tab interactive visualizer.',
+    bullets: [
+      'Automates immediate & indirect left-recursion elimination (Paull’s algorithm) and left factoring with live proofs.',
+      'Provides FIRST/FOLLOW computation, LL(1) table generation, parsing stack trace, parse tree rendering, and practice tests.',
+    ],
+    screenshotUrl: '/assets/aistudio/parseviz_03498586.png',
+    demoVideoUrl: '',
+    githubUrl: '',
+    liveUrl: '',
+    architectureNodes: ['CFG Parser', 'Left-Recursion Pass', 'FIRST/FOLLOW & Table', 'Trace & Parse Tree'],
   },
   {
     id: 'smart-item-recovery',
-    title: 'Smart Item Recovery Portal',
+    title: 'Smart Item Recovery Portal (KLH Lost & Found)',
     shortTitle: 'Smart Item Recovery Portal',
     category: 'RAG & Full-Stack',
-    subtitle: 'Microservices Lost-and-Found Semantic Matching Platform',
+    subtitle: 'Microservices Lost-and-Found Semantic & Image Matching Platform',
     stack: ['Java', 'Spring Boot', 'Microservices', 'TF-IDF', 'MySQL', 'MongoDB'],
     metricLabel: 'Matching Engine',
-    metricValue: 'TF-IDF + Cosine Similarity',
+    metricValue: 'TF-IDF + Image AI Match',
     summary:
-      'A distributed lost-and-found portal powered by independent Spring Boot microservices and NLP vector similarity to match reported items reliably.',
+      'A campus lost-and-found portal powered by independent Spring Boot microservices, floor/type filtering, visual search, chat, and TF-IDF semantic similarity matching.',
     problemStatement:
-      'Campus and community lost-and-found boards rely on manual keyword browsing, causing misplaced items with differently phrased descriptions to go unmatched.',
+      'Campus lost-and-found boards rely on manual keyword browsing, causing misplaced items with differently phrased descriptions to go unmatched.',
     solution:
-      'Architected a decoupled Spring Boot microservices platform pairing polyglot persistence (MySQL + MongoDB) with TF-IDF vectorization and cosine similarity ranking to surface high-confidence lost-and-found matches automatically.',
+      'Architected a decoupled Spring Boot microservices platform pairing polyglot persistence (MySQL + MongoDB) with TF-IDF cosine similarity ranking, visual image/camera search, real-time owner chat, and campus helpdesk support.',
     systemArchitecture:
-      'Independent Spring Boot services isolate user/item registry (MySQL) and unstructured descriptive metadata (MongoDB), feeding an NLP matching service that computes TF-IDF vectors and ranks candidate pairs by cosine similarity.',
+      'Independent Spring Boot services isolate user/item registry (MySQL) and descriptive metadata (MongoDB), feeding an NLP & visual matching service that scores candidate lost/found pairs automatically.',
     contribution:
-      'Designed the independent microservice boundaries, modeled MySQL and MongoDB schemas, and implemented the TF-IDF and cosine similarity matching pipeline.',
+      'Designed the independent microservice boundaries, modeled MySQL and MongoDB schemas, built the TF-IDF cosine matcher, and crafted the campus lost-and-found dashboard.',
     bullets: [
-      'Designed a lost-and-found platform supporting independent Spring Boot microservices for item registration and tracking.',
-      'Implemented TF-IDF and cosine similarity-based matching to identify relevant lost-and-found item matches.',
+      'Designed a lost-and-found platform supporting independent Spring Boot microservices, floor filtering, and in-app chat.',
+      'Implemented TF-IDF cosine similarity and AI Match scoring alongside Search-by-Image and Camera capture.',
     ],
-    screenshotUrl: '',
+    screenshotUrl: '/assets/aistudio/smart_bd3ca4a9.png',
     demoVideoUrl: '',
     githubUrl: '',
     liveUrl: '',
-    architectureNodes: ['Spring Boot Services', 'MySQL + MongoDB', 'TF-IDF Vectorizer', 'Cosine Matcher'],
+    architectureNodes: ['Spring Boot Services', 'MySQL + MongoDB', 'TF-IDF + Image Match', 'Chat & Admin'],
+  },
+  {
+    id: 'safe-haven',
+    title: 'Safe Haven — Voice-First Empathy & Wellness Sanctuary',
+    shortTitle: 'Safe Haven Sanctuary',
+    category: 'AI & Multimodal',
+    subtitle: 'Conversational AI Companion, Wellness Tools & Crisis Support Hub',
+    stack: ['React.js', 'Node.js', 'Tailwind CSS', 'LLMs', 'Speech API'],
+    metricLabel: 'Care Modules',
+    metricValue: '4 Integrated Support Hubs',
+    summary:
+      'A full-stack student mental wellness platform featuring AI companions, voice interactions, React Context API state management, and digital wellness support tools.',
+    problemStatement:
+      'Students experiencing academic stress and backlog overwhelm often lack an accessible, judgment-free companion that combines gentle encouragement with actionable crisis resources.',
+    solution:
+      'Built an interactive voice-and-chat sanctuary in React.js, Node.js, and Tailwind CSS with four dedicated modes: Companion Hub, Wellness Tools, Crisis Support, and Self-Care Space.',
+    systemArchitecture:
+      'React Context API coordinates shared companion state while browser SpeechRecognition flows into Node.js LLM endpoints, rendering animated companion reactions, voice playback, and crisis circle alerts.',
+    contribution:
+      'Engineered the full-stack platform with React Context API shared state, resolved speech-recognition stale closures and multiple-instance bugs, and designed all four wellness support hubs.',
+    bullets: [
+      'Built a full-stack student wellness platform featuring AI companions, voice interactions, and digital wellness support tools.',
+      'Used React Context API for shared application state and debugged speech-recognition issues involving stale closures and multiple instances.',
+    ],
+    screenshotUrl: '/assets/aistudio/safe_haven_b95bcebb.png',
+    demoVideoUrl: '',
+    githubUrl: '',
+    liveUrl: '',
+    architectureNodes: ['Voice Capture', 'Empathy Prompting', 'Sprout Companion UI', 'Crisis Escalation'],
   },
   {
     id: 'agentic-guardrail-engine',
@@ -275,27 +386,57 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Agentic Guardrail Engine',
     category: 'Systems & Security',
     subtitle: 'Policy-Enforced AI Agent Security Framework',
-    stack: ['Python', 'Flask', 'AI Security', 'Kali Linux'],
+    stack: ['Python', 'Flask', 'AI Security', 'Kali Linux', 'Policy Engine'],
     metricLabel: 'Safety Controls',
     metricValue: '5 Core Security Policies',
     summary:
-      'A dedicated security layer for autonomous AI agents enforcing least-privilege access, human-in-the-loop approval, and immutable action auditing.',
+      'A dedicated security middleware for autonomous AI agents enforcing least-privilege access, deterministic policy checks (BLOCKED / HUMAN_APPROVAL_REQUIRED / ALLOWED), and activity logging.',
     problemStatement:
       'Autonomous AI agents granted tool-calling capabilities risk unauthorized execution, privilege escalation, and unlogged side effects when operating without deterministic guardrails.',
     solution:
-      'Created a policy-enforced AI security middleware in Python and Flask with five predefined safety policies, least-privilege tool scoping, human approval checkpoints, and structured activity logging.',
+      'Created a policy-enforced AI security middleware in Python and Flask (`guardrail.py`) with five predefined safety policies, least-privilege tool scoping, human approval checkpoints, and structured activity logging.',
     systemArchitecture:
-      'Every proposed agent tool invocation is intercepted by the Flask guardrail proxy, evaluated against five deterministic policy rules and least-privilege role scopes, routed to human approval for high-risk actions, and recorded in an audit log.',
+      'Every proposed agent tool invocation is intercepted by the Flask guardrail proxy on port 5050, evaluated against blocked_actions and approval_required rule sets, routed to human approval for high-risk actions, and recorded in an audit log.',
     contribution:
-      'Defined the five security policy rules, engineered the Flask interception layer, implemented human-in-the-loop approval gates and logging, and validated adversarial edge cases in a Kali Linux environment.',
+      'Defined the five security policy rules, engineered the Flask interception server, implemented human-in-the-loop approval gates and logging, and validated adversarial edge cases inside Kali Linux.',
     bullets: [
-      'Developed an AI agent security framework implementing five predefined policies, least-privilege access, human approval, and activity logging.',
+      'Intercepts JSON tool actions and returns deterministic BLOCKED, HUMAN_APPROVAL_REQUIRED, or ALLOWED verdicts.',
+      'Implements five predefined policies, least-privilege access controls, and adversarial testing in Kali Linux.',
     ],
-    screenshotUrl: '',
+    screenshotUrl: '/assets/aistudio/agentic_6d5ebf80.png',
     demoVideoUrl: '',
     githubUrl: '',
     liveUrl: '',
-    architectureNodes: ['5 Policy Rules', 'Least-Privilege Gate', 'Human Approval', 'Audit Logger'],
+    architectureNodes: ['Flask Proxy :5050', '5 Policy Rules', 'Human Approval Gate', 'Audit Logger'],
+  },
+  {
+    id: 'smart-os-monitor',
+    title: 'SmartOS Monitor — Real-Time Systems & Scheduler Telemetry',
+    shortTitle: 'SmartOS Monitor',
+    category: 'Systems & Security',
+    subtitle: 'Live OS Kernel, Per-Core CPU, Memory, Disk & Network Profiler',
+    stack: ['Python', 'Systems Programming', 'Telemetry UI', 'OS Scheduling', 'WebSockets'],
+    metricLabel: 'Observability',
+    metricValue: '12-Core Live Telemetry',
+    summary:
+      'A high-density operating-system observability console streaming live aggregate & per-core CPU utilization waveforms, RAM pressure, disk usage, process affinity, and network connections.',
+    problemStatement:
+      'Debugging OS scheduling bottlenecks and sudden memory spikes requires correlating per-core utilization, active processes, and network I/O in real time rather than polling static snapshots.',
+    solution:
+      'Built a real-time multi-view system monitor featuring Dashboard, Processes, Network, CPU Scheduler, and History tabs alongside 30-reading live time-series graphs and per-core utilization tiles.',
+    systemArchitecture:
+      'Low-overhead OS telemetry collectors sample hardware counters, per-core affinity loads, RAM buffers, disk partitions, and active sockets, streaming sliding-window metrics to dark-mode time-series charts.',
+    contribution:
+      'Architected the real-time metric sampler, 5-tab kernel profiling navigation, live rolling SVG/canvas charts, and per-core affinity heat indicators.',
+    bullets: [
+      'Tracks live CPU utilization, RAM pressure, disk storage, active network connections, and 12 individual logical cores.',
+      'Includes dedicated views for Process Inspection, Network I/O, CPU Scheduler tuning, and metric History.',
+    ],
+    screenshotUrl: '/assets/aistudio/smart_os_6398f6e4.png',
+    demoVideoUrl: '',
+    githubUrl: '',
+    liveUrl: '',
+    architectureNodes: ['Kernel Sampler', 'Ring-Buffer Stream', 'Time-Series Charts', 'Per-Core Scheduler'],
   },
 ];
 
@@ -304,7 +445,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'programming',
     title: 'Programming',
     section: 'Technical Skills',
-    items: ['Python', 'Java', 'C', 'SQL'],
+    items: ['Java', 'Python', 'C', 'JavaScript', 'SQL'],
   },
   {
     id: 'ml',
@@ -332,9 +473,25 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'tools',
-    title: 'Tools',
+    title: 'Development & Tools',
     section: 'Technical Skills',
-    items: ['Flask', 'Streamlit', 'Git', 'GitHub', 'IBM watsonx.ai', 'Google Colab'],
+    items: [
+      'React.js',
+      'Tailwind CSS',
+      'Spring Boot',
+      'Spring Cloud',
+      'Flask',
+      'Node.js',
+      'REST APIs',
+      'Microservices',
+      'Streamlit',
+      'Git',
+      'GitHub',
+      'Postman',
+      'VS Code',
+      'Eclipse',
+      'IBM watsonx.ai',
+    ],
   },
   {
     id: 'gen-ai',
@@ -368,92 +525,18 @@ export const CERTIFICATION_CATEGORIES: CertificationCategory[] = [
     name: 'AI/ML & Data Science',
     credentials: [
       {
-        issuer: 'Duke University',
-        title: 'Machine Learning & Applied Data Science',
-        focus: 'Supervised modeling, evaluation metrics & statistical inference',
-        imageUrl: '/src/assets/images/cert_duke_ml_1797424096401.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
         issuer: 'Microsoft',
-        title: 'Microsoft Azure AI Fundamentals',
-        focus: 'Machine learning workloads, computer vision & responsible AI',
-        imageUrl: '/src/assets/images/cert_microsoft_azure_1797424094464.jpg',
-        credentialUrl: 'https://learn.microsoft.com',
+        title: 'Microsoft Certified: Azure AI Fundamentals',
+        focus: 'Credential ID 38BF7825ECAB89AE · Cert #851E6C-735Y1D · May 2026',
+        imageUrl: '/assets/aistudio/Azure_AI_Fundamentals_page-0001_039d4793.jpg',
+        credentialUrl: 'https://learn.microsoft.com/en-us/users/pkavyasai-9091/credentials/certification/azure-ai-fundamentals',
       },
       {
-        issuer: 'Packt',
-        title: 'Applied Deep Learning & Model Pipelines',
-        focus: 'PyTorch training workflows & feature engineering',
-        imageUrl: '',
-        credentialUrl: 'https://www.packtpub.com',
-      },
-    ],
-  },
-  {
-    id: 'nlp-lang',
-    name: 'NLP & Language Technologies',
-    credentials: [
-      {
-        issuer: 'University of Michigan',
-        title: 'Applied Text Mining & Natural Language Processing',
-        focus: 'Tokenization, semantic similarity, classification & NLP pipelines',
-        imageUrl: '/src/assets/images/cert_michigan_nlp_1797424095682.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
-        issuer: 'ISRO (IIRS)',
-        title: 'AI/ML & Language Data Processing for Remote Sensing',
-        focus: 'Applied computational workflows & structured scientific analysis',
-        imageUrl: '/src/assets/images/cert_isro_iirs_1797424092655.jpg',
-        credentialUrl: 'https://www.iirs.gov.in',
-      },
-      {
-        issuer: 'Packt',
-        title: 'Transformers, LLMs & Semantic Search Systems',
-        focus: 'RAG pipelines, Hugging Face & vector embeddings',
-        imageUrl: '',
-        credentialUrl: 'https://www.packtpub.com',
-      },
-    ],
-  },
-  {
-    id: 'fullstack-backend',
-    name: 'Full-Stack & Backend Development',
-    credentials: [
-      {
-        issuer: 'University of Michigan',
-        title: 'Web Applications, SQL & Backend Design',
-        focus: 'Full-stack architecture, relational modeling & API design',
-        imageUrl: '/src/assets/images/cert_michigan_nlp_1797424095682.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
-        issuer: 'Packt',
-        title: 'Modern React, Flask & Microservices',
-        focus: 'Component-driven UIs & REST service orchestration',
-        imageUrl: '',
-        credentialUrl: 'https://www.packtpub.com',
-      },
-    ],
-  },
-  {
-    id: 'swe',
-    name: 'Software Engineering',
-    credentials: [
-      {
-        issuer: 'Princeton University',
-        title: 'Algorithms, Data Structures & Software Design',
-        focus: 'Algorithmic efficiency, modular abstractions & clean code',
-        imageUrl: '/src/assets/images/cert_princeton_algos_1797424094336.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
-        issuer: 'Duke University',
-        title: 'Software Engineering & Problem Solving',
-        focus: 'Testing workflows, maintainability & structured debugging',
-        imageUrl: '/src/assets/images/cert_duke_ml_1797424096401.jpg',
-        credentialUrl: 'https://www.coursera.org',
+        issuer: 'ISRO (IIRS, Dehradun)',
+        title: 'Geodata Processing using Python and Machine Learning',
+        focus: '100% attendance · Enrolment #20261762927481 · Python & ML geodata workflows (Feb 2026)',
+        imageUrl: '/assets/aistudio/ISRO_Python_2793caa2.jpg',
+        credentialUrl: 'https://certificate.iirs.gov.in',
       },
     ],
   },
@@ -464,23 +547,36 @@ export const CERTIFICATION_CATEGORIES: CertificationCategory[] = [
       {
         issuer: 'AWS',
         title: 'AWS Certified Cloud Practitioner',
-        focus: 'Cloud architecture, IAM security, compute & storage services',
-        imageUrl: '/src/assets/images/cert_aws_cloud_1797424095134.jpg',
-        credentialUrl: 'https://aws.amazon.com/certification',
+        focus: 'Validation #469465fff7cc45afb87a5000d31da5d0 · Valid Jan 2026 – Jan 2029',
+        imageUrl: '/assets/aistudio/AWS_Certified_Cloud_Practitioner_certificate_page-0001_03f07ae2.jpg',
+        credentialUrl: 'https://aws.amazon.com/verification',
       },
       {
-        issuer: 'Microsoft',
-        title: 'Microsoft Azure Cloud & AI Foundations',
-        focus: 'Cloud governance, scalable hosting & AI deployment',
-        imageUrl: '/src/assets/images/cert_microsoft_azure_1797424094464.jpg',
-        credentialUrl: 'https://learn.microsoft.com',
+        issuer: 'Duke University (Coursera)',
+        title: 'Virtualization, Docker, and Kubernetes for Data Engineering',
+        focus: 'Containerized pipelines, Docker & Kubernetes orchestration · Dec 2025',
+        imageUrl: '/assets/aistudio/Duke_Certificate_f3c18922.jpg',
+        credentialUrl: 'https://coursera.org/verify/PDIWEYK76JEO',
       },
       {
-        issuer: 'Google Cloud',
-        title: 'Google Cloud Study Jams 2025',
-        focus: 'Cloud labs, container workflows & GenAI platform tooling',
-        imageUrl: '',
-        credentialUrl: 'https://cloud.google.com',
+        issuer: 'Google Developer Groups (KLHB)',
+        title: 'Cloud Study Jams — Google Cloud & Arcade',
+        focus: 'Completed all designated Google Cloud Skills Boost labs & Arcade Game',
+        imageUrl: '/assets/aistudio/12_P_Kavya_Sai_Google_Developers_Group_page-0001_d26a3242.jpg',
+        credentialUrl: 'https://cloud.google.com/learn',
+      },
+    ],
+  },
+  {
+    id: 'fullstack-backend',
+    name: 'Full-Stack & Backend Development',
+    credentials: [
+      {
+        issuer: 'Packt (Coursera Specialization)',
+        title: 'Master Microservices with Spring Boot and Spring Cloud',
+        focus: '3-course specialization: REST APIs, Spring Cloud, Docker, JPA & testing (Nov 2026)',
+        imageUrl: '/assets/aistudio/packt_page-0001_660a2b25.jpg',
+        credentialUrl: 'https://coursera.org/verify/specialization/IC32W9VWMX4L',
       },
     ],
   },
@@ -489,25 +585,51 @@ export const CERTIFICATION_CATEGORIES: CertificationCategory[] = [
     name: 'Core Computer Science',
     credentials: [
       {
+        issuer: 'University of Michigan (Coursera)',
+        title: 'Python Data Structures',
+        focus: 'Core Python collections, file parsing & algorithmic problem solving · Dec 2025',
+        imageUrl: '/assets/aistudio/Michigan_5325a67e.jpg',
+        credentialUrl: 'https://coursera.org/verify/S5O89DSHMOM3',
+      },
+      {
+        issuer: 'ISRO (IIRS, Dehradun)',
+        title: 'Basics of Remote Sensing, GIS & Global Navigation Satellite System',
+        focus: '51-hour course · Enrolment #20251642841846 · Spatial GIS & GNSS fundamentals',
+        imageUrl: '/assets/aistudio/ISRO_Remote_sensing_9567c3a6.jpg',
+        credentialUrl: 'https://certificate.iirs.gov.in',
+      },
+    ],
+  },
+  {
+    id: 'nlp-lang',
+    name: 'NLP & Language Technologies',
+    credentials: [
+      {
+        issuer: 'University of Michigan (Coursera)',
+        title: 'Python Data Structures & Computational Text Foundations',
+        focus: 'Verified Coursera track supporting NLP tokenization, parsing & corpus workflows',
+        imageUrl: '/assets/aistudio/Michigan_5325a67e.jpg',
+        credentialUrl: 'https://coursera.org/verify/S5O89DSHMOM3',
+      },
+    ],
+  },
+  {
+    id: 'swe',
+    name: 'Software Engineering',
+    credentials: [
+      {
+        issuer: 'Packt (Coursera Specialization)',
+        title: 'Spring Boot Microservices, JPA Testing & Deployment',
+        focus: 'Verified specialization covering resilient service architecture & automated testing',
+        imageUrl: '/assets/aistudio/packt_page-0001_660a2b25.jpg',
+        credentialUrl: 'https://coursera.org/verify/specialization/IC32W9VWMX4L',
+      },
+      {
         issuer: 'Princeton University',
-        title: 'Computer Science: Algorithms & Theory',
-        focus: 'Graph algorithms, complexity analysis & core data structures',
-        imageUrl: '/src/assets/images/cert_princeton_algos_1797424094336.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
-        issuer: 'University of Michigan',
-        title: 'Python Data Structures & Systems Programming',
-        focus: 'Core programming foundations, collections & algorithmic problem solving',
-        imageUrl: '/src/assets/images/cert_michigan_nlp_1797424095682.jpg',
-        credentialUrl: 'https://www.coursera.org',
-      },
-      {
-        issuer: 'ISRO',
-        title: 'Space Technology & Computing Foundations',
-        focus: 'Scientific computing fundamentals & analytical problem solving',
-        imageUrl: '/src/assets/images/cert_isro_iirs_1797424092655.jpg',
-        credentialUrl: 'https://www.iirs.gov.in',
+        title: 'Algorithms, Data Structures & Software Design',
+        focus: 'Algorithmic efficiency, modular abstractions & clean software engineering',
+        imageUrl: '',
+        credentialUrl: '',
       },
     ],
   },
@@ -549,90 +671,91 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 export const RESEARCH_ITEMS: ResearchItem[] = [
   {
     id: 'chest-xray-research',
-    title: 'Chest X-Ray AI Research — Explainable Vision-Language Diagnostics',
-    shortLabel: 'Chest X-Ray AI',
-    track: 'Multimodal Medical Imaging & Explainable AI',
+    title:
+      'From Image to Insight: An Explainable Multimodal Vision-Language Framework for Chest Radiograph Analysis and Triage in Low-Resource Healthcare',
+    shortLabel: 'Chest X-Ray Multimodal VLM',
+    track: 'IEEE Paper · Multimodal Medical Imaging & Explainable AI',
     problemStatement:
-      'Conventional chest X-ray classifiers output uncalibrated multi-label probabilities without spatial grounding or clinical narrative justification, hindering radiologist trust during rapid preliminary triage.',
+      'Chest radiography in low-resource clinics often lacks timely specialist interpretation, while standalone classifiers provide opaque probability scores without visual grounding, clinical text verification, or structured triage prioritization.',
     datasetUsed:
-      'NIH ChestX-ray14 (15 output pathology & finding labels; evaluated on a 25,596-image held-out test split).',
-    modelsAndMethods: ['ViT-B/16', 'Attention Heatmaps', 'CLIP Similarity', 'BLIP Captioning', 'TF-IDF Retrieval'],
-    methodologySummary:
-      'Combined Vision Transformer multi-label classification with spatial attention map extraction, CLIP cross-modal alignment, BLIP descriptive captioning, TF-IDF clinical precedent retrieval, and rule-based triage reporting.',
-    experimentalResults:
-      'Achieved 0.788 mean AUROC across all 15 output labels on the 25,596-image held-out NIH ChestX-ray14 test set, outputting interpretable heatmaps and automated PDF diagnostic summaries.',
-    keyMetric: '0.788 Mean AUROC · 25,596 Images',
-    keyFindings: [
-      '0.788 mean AUROC benchmarked across 15 labels on 25,596 held-out NIH ChestX-ray14 images.',
-      'Combines visual attention overlays with rule-based triage and structured PDF diagnostic reporting.',
+      'NIH ChestX-ray14 (112,120 radiographs across 15 labels; 25,596 held-out test images) and Indiana University Chest X-Ray / NLM OpenI radiology report corpus for TF-IDF retrieval.',
+    modelsAndMethods: [
+      'ViT-B/16',
+      'Patch Attention Maps',
+      'Zero-Shot CLIP',
+      'BLIP v1',
+      'TF-IDF Retrieval (OpenI)',
+      'Rule-Based Triage',
     ],
-    figureOrPaperUrl: '',
+    methodologySummary:
+      'Orchestrates a ViT-B/16 primary multi-label classifier with CLS-token patch attention visualization, zero-shot CLIP semantic cross-verification, BLIP v1 supplementary captions, TF-IDF retrieval over OpenI radiology reports, and deterministic 4-level triage (Routine, Soon, Urgent, Immediate) designed for CPU-oriented offline support.',
+    experimentalResults:
+      'Benchmarked on 25,596 held-out ChestX-ray14 radiographs covering 15 conditions: achieved 0.788 mean AUROC, 0.866 macro accuracy, 0.295 macro precision, 0.392 macro recall, and 0.327 macro F1-score (Effusion F1 0.508; Infiltration recall 0.739).',
+    keyMetric: '0.788 Mean AUROC · 15-Page Paper',
+    keyFindings: [
+      'Evaluated on 25,596 held-out NIH ChestX-ray14 radiographs with 0.788 mean AUROC and 0.327 macro F1-score across 15 conditions.',
+      'Pairs ViT patch-attention overlays, zero-shot CLIP cross-checks, BLIP v1 captions, and OpenI TF-IDF report retrieval in a clinician-in-the-loop workflow.',
+    ],
+    figureOrPaperUrl: '/assets/aistudio/Xray_05564c59.pdf',
+    paperPreviewImageUrl: '',
+  },
+  {
+    id: 'smart-item-recovery-research',
+    title:
+      'Smart Item Recovery Portal: An AI-Driven Smart Matching Management System Using Service-Oriented and Microservices Architecture',
+    shortLabel: 'Smart Item Recovery SOA',
+    track: 'IEEE Paper · Service-Oriented Architecture & NLP Matching',
+    problemStatement:
+      'Traditional campus lost-and-found processes across desks, spreadsheets, and chats fail to match reports phrased with different wording and lack role-based access control over user and item records.',
+    datasetUsed:
+      'Structured evaluation protocol defined for labeled lost/found report pairs (Precision@k, Recall@k, F1, MRR, and P95 latency), paired with a seed=42 synthetic 200-query × 500-item in-process latency check.',
+    modelsAndMethods: [
+      'Spring Boot',
+      'Spring Cloud API Gateway',
+      'Eureka Discovery',
+      'Spring Security + JWT',
+      'TF-IDF & Cosine Similarity',
+    ],
+    methodologySummary:
+      'Separates User Service, Item Service, AI Matching Service, and Notification Service behind Spring Cloud API Gateway and Eureka Service Discovery, securing endpoints via Spring Security + JWT and ranking candidate lost/found descriptions using TF-IDF cosine similarity.',
+    experimentalResults:
+      'Defines independent microservice boundaries and an auditable retrieval evaluation protocol; synthetic in-process benchmarking (200 queries × 500 items) recorded 0.488 ms median latency and 0.792 ms 95th-percentile latency while labeled-pair testing remains planned.',
+    keyMetric: 'SOA Microservices + TF-IDF · 7-Page Paper',
+    keyFindings: [
+      'Decouples authentication, report storage, TF-IDF cosine ranking, and notifications with service-boundary JWT authorization.',
+      'Establishes reproducible Precision@k, Recall@k, MRR, and latency evaluation alongside sub-millisecond synthetic vector matching.',
+    ],
+    figureOrPaperUrl: '/assets/aistudio/soa_research_paper_7cd86497.pdf',
     paperPreviewImageUrl: '',
   },
   {
     id: 'healthscope-research',
-    title: 'HealthScope Research — Grounded Clinical Triage & Semantic Retrieval',
-    shortLabel: 'HealthScope RAG',
-    track: 'Applied Healthcare NLP & Retrieval-Augmented Systems',
+    title:
+      'HealthScope: A Full-Lifecycle Public Health Analytics and Risk Prediction Dashboard Using Indian Demographic and Health Survey Data',
+    shortLabel: 'HealthScope Public Health',
+    track: 'IEEE Paper · Data Science (24AD3107) · Public Health Analytics',
     problemStatement:
-      'Healthcare navigation and preliminary triage assistants risk hallucinating guidance when querying general LLMs without structured clinical context, entity extraction, and deterministic safety boundaries.',
+      'Raw healthcare survey datasets contain interacting demographic, clinical, and lifestyle variables (age, glucose, blood pressure, BMI, cholesterol) that are difficult to interpret manually at both population and individual risk levels.',
     datasetUsed:
-      'Curated clinical guideline corpora, structured symptom-triage taxonomies, and medical reference documents indexed for dense semantic search.',
-    modelsAndMethods: ['Sentence-Transformers', 'ChromaDB RAG', 'spaCy & NLTK', 'Rule-Based Guardrails'],
-    methodologySummary:
-      'Designed an end-to-end semantic retrieval and triage workflow pairing NLP entity extraction and vector embeddings with verifiable clinical source grounding and policy-checked response synthesis.',
-    experimentalResults:
-      'Improved context-grounded response reliability across multi-turn triage queries while enforcing strict source attribution and structured risk-level routing.',
-    keyMetric: 'Grounded RAG + Triage Guardrails',
-    keyFindings: [
-      'Enforces strict citation grounding over curated clinical guidelines and symptom-triage taxonomies.',
-      'Pairs spaCy/NLTK entity extraction with policy-checked response synthesis.',
+      'Indian Demographic and Health Survey dataset covering demographic, clinical, and lifestyle indicators for diabetes risk-factor exploration and comparative supervised modeling.',
+    modelsAndMethods: [
+      'Logistic Regression',
+      'Decision Tree',
+      'Random Forest',
+      'Python & scikit-learn',
+      'Pandas & NumPy',
+      'Streamlit',
     ],
-    figureOrPaperUrl: '',
-    paperPreviewImageUrl: '',
-  },
-  {
-    id: 'agentic-guardrails-study',
-    title: 'Agentic Guardrails — Policy-Enforced AI Agent Security Case Study',
-    shortLabel: 'Agentic Guardrails',
-    track: 'AI Safety & Security Case Study',
-    problemStatement:
-      'Autonomous AI agents granted tool-calling capabilities risk unauthorized execution, privilege escalation, and unlogged side effects when operating without deterministic runtime guardrails.',
-    datasetUsed:
-      'Adversarial prompt-injection & privilege-escalation test scenarios evaluated inside a controlled Kali Linux environment.',
-    modelsAndMethods: ['5 Safety Policies', 'Least-Privilege Gate', 'Human-in-the-Loop', 'Flask Middleware'],
     methodologySummary:
-      'Intercepts proposed agent tool invocations via a policy-enforced Flask proxy evaluating five deterministic safety rules, least-privilege scoping, human approval checkpoints, and structured activity logging.',
+      'Unifies leakage-safe preprocessing, exploratory data analysis (distributions, correlation heatmaps, grouped comparisons), feature engineering, comparative evaluation of Logistic Regression, Decision Tree, and Random Forest, and individual risk estimation inside one Streamlit dashboard.',
     experimentalResults:
-      'Blocked unauthorized tool calls at policy boundaries while preserving auditable logs and human approval traceability.',
-    keyMetric: '5 Deterministic Security Policies',
+      'Establishes the end-to-end analytical system architecture and common held-out evaluation protocol comparing Logistic Regression, Decision Tree, and Random Forest via Accuracy, Precision, Recall, F1-score, and Confusion Matrix.',
+    keyMetric: 'Full-Lifecycle EDA + ML · 4-Page Paper',
     keyFindings: [
-      'Intercepts risky agent tool invocations before execution with structured human approval gates.',
-      'Validated against adversarial prompt and privilege-escalation edge cases in Kali Linux.',
+      'Combines population-level EDA analytics, risk-factor charts, model comparison, and interactive individual prediction in Streamlit.',
+      'Enforces leakage-aware preprocessing fitted solely on training splits alongside false-negative-sensitive evaluation metrics.',
     ],
-    figureOrPaperUrl: '',
-    paperPreviewImageUrl: '',
-  },
-  {
-    id: 'taxsmart-rag-study',
-    title: 'TaxSmart AI — Retrieval-Augmented Financial Grounding Case Study',
-    shortLabel: 'TaxSmart RAG',
-    track: 'IBM SkillsBuild · Enterprise RAG Case Study',
-    problemStatement:
-      'General-purpose LLMs frequently hallucinate tax regulations and deduction rules when queried without verifiable, document-grounded financial context.',
-    datasetUsed:
-      'Structured financial regulatory handbooks and ingested tax PDFs chunked into ChromaDB embeddings.',
-    modelsAndMethods: ['IBM watsonx.ai', 'ChromaDB', 'Sentence-Transformers', 'Flask & React'],
-    methodologySummary:
-      'Chunks and embeds financial documentation into ChromaDB via Sentence-Transformers, retrieving top-k semantic passages in Flask to ground IBM watsonx.ai responses.',
-    experimentalResults:
-      'Delivered context-aware, source-grounded answers through a responsive React conversational workspace during the IBM SkillsBuild – AICTE internship.',
-    keyMetric: 'Grounded Financial RAG',
-    keyFindings: [
-      'Semantic chunking and vector retrieval grounded financial queries directly in indexed source documents.',
-      'End-to-end production prototype built with Python, Flask, React, ChromaDB, and IBM watsonx.ai.',
-    ],
-    figureOrPaperUrl: '',
+    figureOrPaperUrl: '/assets/aistudio/DS_RESEARCH_PAPER_6a74f823.pdf',
     paperPreviewImageUrl: '',
   },
 ];

@@ -9,7 +9,7 @@ import {
   Layers,
   Video,
 } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/portfolioData';
+import { PROFILE, PROJECTS, ProjectItem } from '../data/portfolioData';
 import { FourPointStar } from './SparkleMotifs';
 
 interface ProjectCaseStudyPageProps {
@@ -57,15 +57,15 @@ export const ProjectCaseStudyPage: React.FC<ProjectCaseStudyPageProps> = ({
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
-            {project.githubUrl ? (
+            {project.githubUrl || PROFILE.githubUrl ? (
               <a
-                href={project.githubUrl}
+                href={project.githubUrl || `${PROFILE.githubUrl}?tab=repositories`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#17161E]/20 bg-[#FFF9FE] px-3.5 py-2 text-xs font-semibold text-[#17161E] hover:bg-[#C8ADF0]/25 transition-colors"
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>GitHub Repository</span>
+                <span>{project.githubUrl ? 'GitHub Repository' : 'GitHub Profile'}</span>
               </a>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#C8ADF0] bg-[#FFF9FE] px-3.5 py-2 text-xs font-medium text-[#3B384A]">
@@ -148,14 +148,20 @@ export const ProjectCaseStudyPage: React.FC<ProjectCaseStudyPageProps> = ({
           </div>
 
           {activeMediaTab === 'screenshot' ? (
-            <div className="aspect-video w-full overflow-hidden rounded-xl border-2 border-dashed border-[#C8ADF0] bg-[#EFE8FA]/55">
+            <div
+              className={`aspect-video w-full overflow-hidden rounded-xl ${
+                project.screenshotUrl && !imgFailed
+                  ? 'border border-[#D7C6F3] bg-[#FAF6FF]'
+                  : 'border-2 border-dashed border-[#C8ADF0] bg-[#EFE8FA]/55'
+              }`}
+            >
               {project.screenshotUrl && !imgFailed ? (
                 <img
                   src={project.screenshotUrl}
                   alt={`${project.title} screenshot`}
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain bg-[#FAF6FF]"
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#2D2B3D]">

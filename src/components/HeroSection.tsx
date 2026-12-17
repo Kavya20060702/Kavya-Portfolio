@@ -67,7 +67,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyText }) => {
           style={{ animationDelay: '180ms' }}
         >
           <div className="animate-bob-gentle relative shrink-0">
-            <div className="h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-2 border-dashed border-[#17161E]/35 bg-[#FFF9FE]/70 shadow-[0_14px_32px_rgba(23,22,30,0.08)]">
+            <div
+              className={`h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full shadow-[0_14px_32px_rgba(23,22,30,0.12)] ${
+                hasAvatar
+                  ? 'border-2 border-[#FFF9FE]/90 bg-[#FFF9FE]'
+                  : 'border-2 border-dashed border-[#17161E]/35 bg-[#FFF9FE]/70'
+              }`}
+            >
               {hasAvatar ? (
                 <img
                   src={PROFILE.avatarImage}
@@ -124,7 +130,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyText }) => {
         {/* Bottom 4-Item Quick Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-[#17161E]/12">
           <a
-            href="#contact"
+            href={PROFILE.linkedinUrl || '#contact'}
+            target={PROFILE.linkedinUrl ? '_blank' : undefined}
+            rel={PROFILE.linkedinUrl ? 'noopener noreferrer' : undefined}
             className="cute-lift group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-[#FFF9FE]/45"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17161E] text-[#FFF9FE] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3">
@@ -153,7 +161,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyText }) => {
           </button>
 
           <a
-            href="#github"
+            href={PROFILE.githubUrl || '#github'}
+            target={PROFILE.githubUrl ? '_blank' : undefined}
+            rel={PROFILE.githubUrl ? 'noopener noreferrer' : undefined}
             className="cute-lift group flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-[#FFF9FE]/45"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#17161E] text-[#FFF9FE] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-3">
@@ -162,7 +172,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onCopyText }) => {
             <div className="min-w-0">
               <p className="text-xs text-[#2D2B3D]">GitHub Profile</p>
               <p className="text-sm font-semibold text-[#17161E] truncate">
-                {PROFILE.githubHandle || 'GitHub Embed Slot'}
+                {PROFILE.githubHandle ? `@${PROFILE.githubHandle}` : 'GitHub Embed Slot'}
               </p>
             </div>
           </a>

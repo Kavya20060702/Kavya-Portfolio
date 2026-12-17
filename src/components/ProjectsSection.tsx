@@ -10,7 +10,7 @@ import {
   Pause,
   Play,
 } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/portfolioData';
+import { PROFILE, PROJECTS, ProjectItem } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 import { BotanicalLineFlourish, CuteHeartAccent, FourPointStar } from './SparkleMotifs';
 
@@ -25,11 +25,16 @@ const ProjectThumbnail: React.FC<{ project: ProjectItem; compact?: boolean }> = 
   compact = false,
 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [project.screenshotUrl]);
+
   const hasScreenshot = Boolean(project.screenshotUrl) && !failed;
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border-2 border-dashed border-[#C8ADF0] bg-[#EFE8FA]/70 ${
+      className={`relative w-full overflow-hidden rounded-xl border border-[#D7C6F3] bg-[#EFE8FA]/70 ${
         compact ? 'aspect-[4/3]' : 'aspect-video'
       }`}
     >
@@ -39,7 +44,7 @@ const ProjectThumbnail: React.FC<{ project: ProjectItem; compact?: boolean }> = 
           alt={`${project.shortTitle} interface screenshot`}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center text-[#2D2B3D]">
@@ -198,15 +203,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   <div className="col-span-5">
                     <ProjectThumbnail project={focalProject} />
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {focalProject.githubUrl ? (
+                      {focalProject.githubUrl || PROFILE.githubUrl ? (
                         <a
-                          href={focalProject.githubUrl}
+                          href={focalProject.githubUrl || `${PROFILE.githubUrl}?tab=repositories`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#17161E]/20 bg-[#EFE8FA] px-3 py-1.5 text-xs font-semibold text-[#17161E] hover:bg-[#C8ADF0]/40 transition-colors"
                         >
                           <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>GitHub Repo</span>
+                          <span>{focalProject.githubUrl ? 'GitHub Repo' : 'GitHub Profile'}</span>
                         </a>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#C8ADF0] bg-[#EFE8FA]/60 px-2.5 py-1 text-[11px] font-mono text-[#3B384A]">
@@ -243,7 +248,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                         </span>
                       </span>
                       <span className="font-mono font-bold text-[#17161E] tabular-nums">
-                        0{safeIndex + 1} / 0{count}
+                        {String(safeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
                       </span>
                     </div>
 
@@ -375,9 +380,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-[#17161E]/10 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-[#3B384A]">
-                      {project.githubUrl ? 'GitHub Ready' : 'GitHub URL Slot'}
-                    </span>
+                    {project.githubUrl || PROFILE.githubUrl ? (
+                      <a
+                        href={project.githubUrl || `${PROFILE.githubUrl}?tab=repositories`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#17161E] hover:underline"
+                      >
+                        <Github className="h-3 w-3" aria-hidden="true" />
+                        <span>{project.githubUrl ? 'GitHub Repo' : 'GitHub Profile'}</span>
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[11px] text-[#3B384A]">
+                        GitHub URL Slot
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => onSelectProject(project)}

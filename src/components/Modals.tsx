@@ -142,7 +142,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#17161E]/12">
           <div>
             <h3 id="resume-modal-title" className="font-display text-lg font-bold">
-              {PROFILE.name} — Resume
+              {PROFILE.name} — Master Resume
             </h3>
             <p className="text-xs text-[#3B384A]">
               {PROFILE.degree} · CGPA {PROFILE.cgpa}
@@ -151,7 +151,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
           <div className="flex items-center gap-2">
             <a
               href={RESUME_URL}
-              download="P_KAVYA_SAI_RESUME.pdf"
+              download="P_KAVYA_SAI_MASTER_RESUME.pdf"
               className="inline-flex items-center gap-2 rounded-lg bg-[#17161E] px-4 py-2 text-xs font-semibold text-[#FFF9FE] hover:bg-[#2A2838] transition-colors"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
